@@ -1,0 +1,28 @@
+[
+  {
+    "label": "📊 Live $50/Day Portfolio Sheet",
+    "url": "/tracker",
+    "style": "primary",
+    "enabled": true
+  },
+  {
+    "label": "🚀 Start Investing on Robinhood (Referral)",
+    "url": "/robinhood",
+    "disclosure": "Referral link—I may earn a free stock reward at no cost to you.",
+    "style": "highlight",
+    "enabled": true
+  },
+  {
+    "label": "📈 Get Free Stocks on Webull (Referral)",
+    "url": "/webull",
+    "disclosure": "Referral link—I may earn a reward at no cost to you.",
+    "style": "default",
+    "enabled": false
+  },
+  {
+    "label": "🎥 Watch Day 1",
+    "url": "YOUR_DAY_1_VIDEO_URL",
+    "style": "default",
+    "enabled": false
+  }
+]
