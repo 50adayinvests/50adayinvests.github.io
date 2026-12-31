@@ -1,65 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>50ADayInvests | Links</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-[#0b1320] text-[#e6edf5] min-h-screen flex flex-col items-center justify-center px-4 py-12 font-sans">
-  <main class="w-full max-w-md text-center space-y-6">
-    <div class="space-y-2">
-      <img src="logo.png" alt="50ADayInvests"
-           class="w-20 h-20 mx-auto rounded-full border-2 border-[#22c55e]/60 object-cover" />
-      <h1 class="text-2xl font-bold tracking-tight">@50ADayInvests</h1>
-      <p class="text-[#9fb0c7] text-sm">
-        Investing $50 every trading day in public.<br />
-        No hype. No courses. Just real fills &amp; lessons.
-      </p>
-    </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>50ADayInvests | Links</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="bg-[#0b1320] text-[#e6edf5] min-h-screen flex flex-col items-center justify-center px-4 py-12 font-sans"
+  >
+    <main class="w-full max-w-md text-center space-y-6">
+      <div class="space-y-2">
+        <img
+          src="logo.png"
+          alt="50ADayInvests"
+          class="w-20 h-20 mx-auto rounded-full border-2 border-[#22c55e]/60 object-cover"
+        />
+        <h1 class="text-2xl font-bold tracking-tight">@50ADayInvests</h1>
+        <p class="text-[#9fb0c7] text-sm">
+          Investing $50 every trading day in public.<br />
+          Tracking every buy, win, and mistake.
+        </p>
+      </div>
 
-    <div id="links-container" class="space-y-3"></div>
+      <div id="links-container" class="space-y-3"></div>
 
-    <footer class="pt-6 border-t border-[#1e314d] text-xs text-[#7f93ad]">
-      Personal documentation &amp; educational content only. Not financial advice.
-    </footer>
-  </main>
+      <footer class="pt-6 border-t border-[#1e314d] text-xs text-[#7f93ad]">
+        Personal documentation &amp; educational content only. Not financial
+        advice.
+      </footer>
+    </main>
 
-  <script>
-    const styles = {
-      highlight: "bg-[#16a34a] hover:bg-[#22c55e] text-[#07130c] font-semibold",
-      primary: "bg-[#132033] hover:bg-[#192b45] border border-[#22c55e]/50 text-white font-medium",
-      default: "bg-[#132033] hover:bg-[#192b45] border border-[#243a59] text-white font-medium"
-    };
+    <script>
+      const styles = {
+        highlight:
+          "bg-[#16a34a] hover:bg-[#22c55e] text-[#07130c] font-semibold",
+        primary:
+          "bg-[#132033] hover:bg-[#192b45] border border-[#22c55e]/50 text-white font-medium",
+        default:
+          "bg-[#132033] hover:bg-[#192b45] border border-[#243a59] text-white font-medium",
+      };
 
-    fetch("links.json")
-      .then((res) => res.json())
-      .then((links) => {
-        const container = document.getElementById("links-container");
-        links
-          .filter((item) => item.enabled)
-          .forEach((item) => {
-            const wrapper = document.createElement("div");
-            wrapper.className = "space-y-1.5";
+      fetch("links.json")
+        .then((res) => res.json())
+        .then((links) => {
+          const container = document.getElementById("links-container");
+          links
+            .filter((item) => item.enabled)
+            .forEach((item) => {
+              const padClass = item.disclosure ? "py-2.5" : "py-3.5";
 
-            const a = document.createElement("a");
-            a.href = item.url;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.className = `block w-full py-3.5 px-5 rounded-xl transition ${styles[item.style] || styles.default}`;
-            a.textContent = item.label;
-            wrapper.appendChild(a);
+              const a = document.createElement("a");
+              a.href = item.url;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.className = `flex flex-col items-center justify-center w-full h-[64px] px-5 rounded-xl transition ${styles[item.style] || styles.default}`;
 
-            if (item.disclosure) {
-              const p = document.createElement("p");
-              p.className = "text-xs text-[#7f93ad] px-2";
-              p.textContent = `Disclosure: ${item.disclosure}`;
-              wrapper.appendChild(p);
-            }
+              const row = document.createElement("div");
+              row.className = "flex items-center justify-center gap-2.5";
 
-            container.appendChild(wrapper);
-          });
-      });
-  </script>
-</body>
+              if (item.icon) {
+                const img = document.createElement("img");
+                img.src = item.icon;
+                img.alt = "";
+                img.className = `w-5 h-5 shrink-0 ${item.invert ? "invert" : ""}`;
+                row.appendChild(img);
+              }
+
+              const span = document.createElement("span");
+              span.textContent = item.label;
+              row.appendChild(span);
+
+              a.appendChild(row);
+
+              if (item.disclosure) {
+                const sub = document.createElement("span");
+                sub.className =
+                  "text-[11px] font-normal text-[#9fb0c7] mt-0.5 leading-tight";
+                sub.textContent = item.disclosure;
+                a.appendChild(sub);
+              }
+
+              container.appendChild(a);
+            });
+        });
+    </script>
+  </body>
 </html>
